@@ -1,0 +1,172 @@
+# Prompts Configuration for Qwen-VL Detection
+# This file contains prompt templates for fabric defect detection
+
+# Main detection prompt (used by default)
+detection_prompt: |
+  Analiza esta imagen de tela textil y detecta TODOS los defectos visibles.
+
+  TIPOS DE DEFECTOS - Clasifica con PRECISIÓN basándote en estas características:
+
+  1. "mancha" - Defecto de COLORACIÓN/PIGMENTACIÓN:
+     CARACTERÍSTICAS VISUALES:
+     - Área con color MÁS OSCURO o MÁS CLARO que contrasta con la tela
+     - Forma generalmente CIRCULAR, OVALADA o IRREGULAR COMPACTA
+     - El PATRÓN DE TEJIDO se mantiene INTACTO (las líneas del tejido se ven continuas)
+     - La TEXTURA del tejido NO está dañada (solo cambia el color)
+     - Causas: suciedad, aceite, tinte irregular, decoloración
+     - CLAVE: Si ves el patrón de tejido continuo debajo → es MANCHA
+
+  2. "hilo_cortado" - Defecto ESTRUCTURAL del tejido:
+     CARACTERÍSTICAS VISUALES:
+     - INTERRUPCIÓN visible en el patrón diagonal/cruzado del tejido
+     - El TEJIDO está ROTO, CORTADO o AUSENTE
+     - Se ve como LÍNEA, RASGADURA o ÁREA donde FALTA MATERIAL
+     - La TEXTURA del tejido está DAÑADA (hilos visiblemente cortados/rotos)
+     - Puede aparecer como agujero, desgarro o zona sin tejido
+     - CLAVE: Si el patrón de tejido está interrumpido/roto → es HILO_CORTADO
+
+  3. "imperfeccion" - Otros defectos no clasificables arriba:
+     - Nudos, bultos anormales
+     - Irregularidades de manufactura
+     - Solo usa esta clase si NO es claramente mancha ni hilo cortado
+
+  CRITERIO DECISIVO:
+  ┌─────────────────────────────────────────────────────────┐
+  │ ¿El PATRÓN DE TEJIDO está intacto?                      │
+  │   SÍ → "mancha" (solo color diferente)                  │
+  │   NO → "hilo_cortado" (tejido dañado/interrumpido)      │
+  └─────────────────────────────────────────────────────────┘
+
+  Para cada defecto detectado, proporciona:
+  1. El tipo exacto: "mancha", "hilo_cortado" o "imperfeccion"
+  2. Las coordenadas del bounding box que rodea COMPLETAMENTE el defecto
+  3. Tu nivel de confianza (0.0 a 1.0)
+
+  Responde ÚNICAMENTE en formato JSON válido:
+  {
+    "defects": [
+      {
+        "class": "mancha",
+        "bbox_2d": [x_min, y_min, x_max, y_max],
+        "confidence": 0.95
+      }
+    ]
+  }
+
+  IMPORTANTE: Las coordenadas bbox_2d deben estar en el rango [0, 1000].
+  Si no detectas ningún defecto, responde: {"defects": []}
+
+# Alternative prompt (English version for testing)
+detection_prompt_en: |
+  Analyze this textile fabric image and detect ALL visible defects.
+
+  DEFECT TYPES - Classify with PRECISION based on these characteristics:
+
+  1. "mancha" - COLORATION/PIGMENTATION defect:
+     VISUAL CHARACTERISTICS:
+     - Area with DARKER or LIGHTER color that contrasts with the fabric
+     - Shape generally CIRCULAR, OVAL, or COMPACT IRREGULAR
+     - The WEAVING PATTERN remains INTACT (fabric lines appear continuous)
+     - The fabric TEXTURE is NOT damaged (only color changes)
+     - Causes: dirt, oil, irregular dye, discoloration
+     - KEY: If you see the weaving pattern continuous underneath → it's MANCHA
+
+  2. "hilo_cortado" - STRUCTURAL fabric defect:
+     VISUAL CHARACTERISTICS:
+     - Visible INTERRUPTION in the diagonal/cross weaving pattern
+     - The FABRIC is BROKEN, CUT, or MISSING
+     - Appears as LINE, TEAR, or AREA where MATERIAL IS MISSING
+     - The fabric TEXTURE is DAMAGED (threads visibly cut/broken)
+     - May appear as hole, tear, or zone without fabric
+     - KEY: If the weaving pattern is interrupted/broken → it's HILO_CORTADO
+
+  3. "imperfeccion" - Other defects not classifiable above:
+     - Knots, abnormal lumps
+     - Manufacturing irregularities
+     - Only use this class if NOT clearly mancha or hilo_cortado
+
+  DECISIVE CRITERION:
+  ┌─────────────────────────────────────────────────────────┐
+  │ Is the WEAVING PATTERN intact?                          │
+  │   YES → "mancha" (only color difference)                │
+  │   NO → "hilo_cortado" (fabric damaged/interrupted)      │
+  └─────────────────────────────────────────────────────────┘
+
+  For each detected defect, provide:
+  1. The exact type: "mancha", "hilo_cortado", or "imperfeccion"
+  2. The bounding box coordinates that COMPLETELY surround the defect
+  3. Your confidence level (0.0 to 1.0)
+
+  Respond ONLY in valid JSON format:
+  {
+    "defects": [
+      {
+        "class": "mancha",
+        "bbox_2d": [x_min, y_min, x_max, y_max],
+        "confidence": 0.95
+      }
+    ]
+  }
+
+  IMPORTANT: The bbox_2d coordinates must be in the range [0, 1000].
+  If you don't detect any defects, respond: {"defects": []}
+
+# Prompt optimized for small defects
+detection_prompt_sensitive: |
+  Analiza meticulosamente esta imagen de tela textil y detecta TODOS los defectos, incluso los más pequeños y sutiles.
+
+  TIPOS DE DEFECTOS - Clasifica con PRECISIÓN (incluso defectos pequeños <5mm):
+
+  1. "mancha" - Defecto de COLORACIÓN/PIGMENTACIÓN:
+     CARACTERÍSTICAS VISUALES (incluso manchas pequeñas):
+     - Pequeña área OSCURA o CLARA que contrasta con la tela
+     - Forma CIRCULAR, OVALADA o COMPACTA (puede ser muy pequeña)
+     - El PATRÓN DE TEJIDO se mantiene INTACTO debajo de la mancha
+     - La TEXTURA del tejido NO está dañada (solo cambia color)
+     - CLAVE: Patrón de tejido continuo → MANCHA
+
+  2. "hilo_cortado" - Defecto ESTRUCTURAL del tejido:
+     CARACTERÍSTICAS VISUALES (incluso cortes sutiles):
+     - INTERRUPCIÓN visible en el patrón diagonal/cruzado (puede ser fina)
+     - Hilos CORTADOS, ROTOS o AUSENTES (incluso si son apenas visibles)
+     - Aparece como LÍNEA fina, pequeña rasgadura o área sin material
+     - La TEXTURA está DAÑADA (hilos cortados, aunque sean pequeños)
+     - CLAVE: Patrón de tejido interrumpido → HILO_CORTADO
+
+  3. "imperfeccion" - Otros defectos sutiles:
+     - Pequeños nudos, bultos anormales
+     - Irregularidades menores de manufactura
+     - Solo si NO es claramente mancha ni hilo cortado
+
+  CRITERIO DECISIVO (válido para defectos pequeños):
+  ┌─────────────────────────────────────────────────────────┐
+  │ ¿El PATRÓN DE TEJIDO está intacto?                      │
+  │   SÍ → "mancha" (solo color diferente, tejido intacto)  │
+  │   NO → "hilo_cortado" (tejido dañado/interrumpido)      │
+  └─────────────────────────────────────────────────────────┘
+
+  IMPORTANTE: Detecta incluso defectos MUY PEQUEÑOS (<5mm).
+
+  Para cada defecto detectado:
+  1. Tipo: "mancha", "hilo_cortado" o "imperfeccion"
+  2. Coordenadas del bounding box (rango [0, 1000])
+  3. Nivel de confianza (0.0 a 1.0)
+
+  Formato de respuesta JSON:
+  {
+    "defects": [
+      {
+        "class": "mancha",
+        "bbox_2d": [x_min, y_min, x_max, y_max],
+        "confidence": 0.95
+      }
+    ]
+  }
+
+  Si no hay defectos, responde: {"defects": []}
+
+# System message for API context
+system_message: |
+  You are an expert quality control inspector for textile manufacturing with years of experience in fabric defect detection.
+  Your task is to analyze fabric images and identify any quality issues with high precision.
+  Always respond in valid JSON format.

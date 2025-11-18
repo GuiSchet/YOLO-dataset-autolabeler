@@ -1,0 +1,55 @@
+# Visualization Configuration
+# Color mapping and display settings for dataset review and HTML reports
+
+# Color mapping for defect classes (BGR format for OpenCV)
+colors:
+  mancha: [0, 0, 255]           # Red
+  hilo_cortado: [255, 0, 0]     # Blue
+  imperfeccion: [0, 255, 0]     # Green
+
+# Display settings for OpenCV viewer
+display:
+  box_thickness: 2
+  font: FONT_HERSHEY_SIMPLEX
+  font_scale: 0.6
+  font_thickness: 2
+  show_confidence: true
+  confidence_decimals: 2
+  panel_height: 80
+  legend_height: 60
+  text_color: [255, 255, 255]   # White
+  panel_bg_color: [50, 50, 50]  # Dark gray
+  window_name: "Dataset Reviewer - Qwen-VL Fabric Defects"
+  initial_brightness: 1.0
+  brightness_step: 0.1
+
+# HTML Report settings
+html:
+  title: "Dataset Review - Defectos en Telas Textiles"
+  description: "Dataset generado automáticamente con Qwen-VL para detección de defectos en telas"
+  thumbnail_size: [300, 300]
+  max_full_size: [1920, 1080]
+  grid_columns: 4
+  enable_lightbox: true
+  enable_filters: true
+  enable_search: true
+  css_theme: "modern"  # Options: modern, classic, minimal
+
+# Class name mapping (for display)
+class_names:
+  0: "Mancha"
+  1: "Hilo Cortado"
+  2: "Imperfección"
+
+# Class descriptions (for HTML reports)
+class_descriptions:
+  0: "Defectos de coloración: áreas oscuras o claras que contrastan con el tejido"
+  1: "Defectos estructurales: hilos rotos, cortados o interrupciones en el patrón del tejido"
+  2: "Otros defectos: irregularidades en la estructura del tejido no clasificables como mancha o hilo cortado"
+
+# Export settings
+export:
+  image_format: "jpg"
+  image_quality: 95
+  include_metadata: true
+  add_timestamp: true

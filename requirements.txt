@@ -1,0 +1,29 @@
+# Core dependencies
+# Python >= 3.9
+
+# AI/ML
+openai>=1.0.0              # OpenAI-compatible API client for DashScope
+ultralytics>=8.0.0         # YOLO framework (for validation & training)
+
+# Image processing
+opencv-python>=4.8.0       # Computer vision operations
+pillow>=10.0.0             # Image handling
+numpy>=1.24.0              # Numerical operations
+
+# Configuration & Data
+pyyaml>=6.0                # YAML parsing
+python-dotenv>=1.0.0       # Environment variables
+pydantic>=2.0.0            # Data validation
+
+# Utilities
+tqdm>=4.66.0               # Progress bars
+click>=8.1.0               # CLI interface
+requests>=2.31.0           # HTTP requests
+
+# HTML Generation
+jinja2>=3.1.0              # Template engine for HTML reports
+
+# Development (optional)
+pytest>=7.4.0              # Testing
+black>=23.0.0              # Code formatting
+flake8>=6.0.0              # Linting

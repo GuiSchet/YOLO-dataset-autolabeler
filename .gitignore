@@ -1,0 +1,70 @@
+# Environment variables (contains API keys - DO NOT COMMIT)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Logs
+logs/*.log
+
+# Dataset outputs (optional - remove if you want to version control)
+dataset_labeled/images/
+dataset_labeled/labels/
+dataset_labeled/annotations_log.json
+dataset_review/annotated_images/
+dataset_review/report.html
+dataset_review/review_log.json
+images_raw/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Claude Generated Files
+CLAUDE.md
+test_imports.py
