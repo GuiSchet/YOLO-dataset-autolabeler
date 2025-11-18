@@ -374,28 +374,30 @@ class QwenDetector:
         """Get fallback prompt if config file is not available."""
         return """Analiza esta imagen de tela textil y detecta TODOS los defectos visibles.
 
-TIPOS DE DEFECTOS - Clasifica con PRECISIÓN:
+IMPORTANTE: Puede haber MÚLTIPLES defectos. Detecta TODOS.
 
-1. "mancha" - Defecto de COLORACIÓN/PIGMENTACIÓN:
-   - Área OSCURA o CLARA que contrasta con la tela
-   - Forma CIRCULAR, OVALADA o COMPACTA
-   - El PATRÓN DE TEJIDO está INTACTO (tejido continuo debajo)
-   - La TEXTURA NO está dañada (solo cambia color)
-   - CLAVE: Patrón de tejido continuo → MANCHA
+TIPOS DE DEFECTOS:
+
+1. "mancha" - Defecto de COLORACIÓN:
+   - Área con color DIFERENTE (oscura, clara, o distinto tono)
+   - Forma: circular, ovalada, compacta
+   - El tejido mantiene su textura
+   - Incluye manchas pequeñas, medianas y grandes
 
 2. "hilo_cortado" - Defecto ESTRUCTURAL:
-   - INTERRUPCIÓN en el patrón diagonal/cruzado del tejido
-   - TEJIDO ROTO, CORTADO o AUSENTE
-   - Aparece como LÍNEA, RASGADURA o área SIN MATERIAL
-   - TEXTURA DAÑADA (hilos cortados/rotos)
-   - CLAVE: Patrón de tejido interrumpido → HILO_CORTADO
+   - Hilos rotos, cortados o ausentes
+   - Interrupción en el patrón del tejido
+   - Líneas, rasgaduras, agujeros
+   - Textura dañada físicamente
 
-3. "imperfeccion" - Otros defectos no clasificables arriba
+3. "imperfeccion" - Otros defectos:
+   - Nudos, bultos, irregularidades
 
-CRITERIO DECISIVO:
-¿El PATRÓN DE TEJIDO está intacto?
-  SÍ → "mancha" (solo color diferente)
-  NO → "hilo_cortado" (tejido dañado)
+CRITERIO:
+- Color diferente → "mancha"
+- Tejido roto → "hilo_cortado"
+- Detecta TODOS los defectos (múltiples si existen)
+- Incluye defectos pequeños y moderados
 
 Responde en formato JSON:
 {
@@ -403,12 +405,17 @@ Responde en formato JSON:
     {
       "class": "mancha",
       "bbox_2d": [x_min, y_min, x_max, y_max],
-      "confidence": 0.95
+      "confidence": 0.85
+    },
+    {
+      "class": "hilo_cortado",
+      "bbox_2d": [x_min, y_min, x_max, y_max],
+      "confidence": 0.75
     }
   ]
 }
 
-Coordenadas en rango [0, 1000]. Si no hay defectos: {"defects": []}"""
+Coordenadas en rango [0, 1000]. Si NO hay defectos: {"defects": []}"""
 
 
 # Convenience function for standalone use

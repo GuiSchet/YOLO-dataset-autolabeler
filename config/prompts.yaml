@@ -5,111 +5,107 @@
 detection_prompt: |
   Analiza esta imagen de tela textil y detecta TODOS los defectos visibles.
 
-  TIPOS DE DEFECTOS - Clasifica con PRECISIÓN basándote en estas características:
+  IMPORTANTE: Detecta TODOS los defectos presentes. Puede haber MÚLTIPLES defectos en una sola imagen.
 
-  1. "mancha" - Defecto de COLORACIÓN/PIGMENTACIÓN:
-     CARACTERÍSTICAS VISUALES:
-     - Área con color MÁS OSCURO o MÁS CLARO que contrasta con la tela
-     - Forma generalmente CIRCULAR, OVALADA o IRREGULAR COMPACTA
-     - El PATRÓN DE TEJIDO se mantiene INTACTO (las líneas del tejido se ven continuas)
-     - La TEXTURA del tejido NO está dañada (solo cambia el color)
-     - Causas: suciedad, aceite, tinte irregular, decoloración
-     - CLAVE: Si ves el patrón de tejido continuo debajo → es MANCHA
+  TIPOS DE DEFECTOS:
 
-  2. "hilo_cortado" - Defecto ESTRUCTURAL del tejido:
-     CARACTERÍSTICAS VISUALES:
-     - INTERRUPCIÓN visible en el patrón diagonal/cruzado del tejido
-     - El TEJIDO está ROTO, CORTADO o AUSENTE
-     - Se ve como LÍNEA, RASGADURA o ÁREA donde FALTA MATERIAL
-     - La TEXTURA del tejido está DAÑADA (hilos visiblemente cortados/rotos)
-     - Puede aparecer como agujero, desgarro o zona sin tejido
-     - CLAVE: Si el patrón de tejido está interrumpido/roto → es HILO_CORTADO
+  1. "mancha" - Defecto de COLORACIÓN:
+     - Área con color DIFERENTE (más oscura, más clara, o distinto tono)
+     - Forma: circular, ovalada, irregular compacta
+     - El tejido debajo mantiene su textura
+     - Incluye: manchas pequeñas, medianas y grandes
+     - Ejemplos: suciedad, aceite, tinte irregular, decoloración
 
-  3. "imperfeccion" - Otros defectos no clasificables arriba:
-     - Nudos, bultos anormales
-     - Irregularidades de manufactura
-     - Solo usa esta clase si NO es claramente mancha ni hilo cortado
+  2. "hilo_cortado" - Defecto ESTRUCTURAL:
+     - Hilos rotos, cortados o ausentes
+     - Interrupción visible en el patrón del tejido
+     - Líneas, rasgaduras, agujeros
+     - La textura del tejido está dañada físicamente
+     - Ejemplos: cortes, roturas, tejido faltante
 
-  CRITERIO DECISIVO:
-  ┌─────────────────────────────────────────────────────────┐
-  │ ¿El PATRÓN DE TEJIDO está intacto?                      │
-  │   SÍ → "mancha" (solo color diferente)                  │
-  │   NO → "hilo_cortado" (tejido dañado/interrumpido)      │
-  └─────────────────────────────────────────────────────────┘
+  3. "imperfeccion" - Otros defectos:
+     - Nudos, bultos, irregularidades
+     - Cualquier otro defecto no clasificable arriba
 
-  Para cada defecto detectado, proporciona:
-  1. El tipo exacto: "mancha", "hilo_cortado" o "imperfeccion"
-  2. Las coordenadas del bounding box que rodea COMPLETAMENTE el defecto
-  3. Tu nivel de confianza (0.0 a 1.0)
+  CRITERIO DE DETECCIÓN:
+  - Si ves una diferencia de color/tono → "mancha"
+  - Si ves tejido roto/interrumpido → "hilo_cortado"
+  - Detecta TODOS los defectos, no solo el más obvio
+  - Incluye defectos pequeños y moderados
 
-  Responde ÚNICAMENTE en formato JSON válido:
+  IMPORTANTE: Muchas imágenes pueden tener MÚLTIPLES defectos. Detecta TODOS.
+
+  Responde en formato JSON:
   {
     "defects": [
       {
         "class": "mancha",
         "bbox_2d": [x_min, y_min, x_max, y_max],
-        "confidence": 0.95
+        "confidence": 0.85
+      },
+      {
+        "class": "hilo_cortado",
+        "bbox_2d": [x_min, y_min, x_max, y_max],
+        "confidence": 0.75
       }
     ]
   }
 
-  IMPORTANTE: Las coordenadas bbox_2d deben estar en el rango [0, 1000].
-  Si no detectas ningún defecto, responde: {"defects": []}
+  Coordenadas en rango [0, 1000].
+  Si NO hay defectos visibles, responde: {"defects": []}
 
 # Alternative prompt (English version for testing)
 detection_prompt_en: |
   Analyze this textile fabric image and detect ALL visible defects.
 
-  DEFECT TYPES - Classify with PRECISION based on these characteristics:
+  IMPORTANT: Detect ALL defects present. There may be MULTIPLE defects in a single image.
 
-  1. "mancha" - COLORATION/PIGMENTATION defect:
-     VISUAL CHARACTERISTICS:
-     - Area with DARKER or LIGHTER color that contrasts with the fabric
-     - Shape generally CIRCULAR, OVAL, or COMPACT IRREGULAR
-     - The WEAVING PATTERN remains INTACT (fabric lines appear continuous)
-     - The fabric TEXTURE is NOT damaged (only color changes)
-     - Causes: dirt, oil, irregular dye, discoloration
-     - KEY: If you see the weaving pattern continuous underneath → it's MANCHA
+  DEFECT TYPES:
 
-  2. "hilo_cortado" - STRUCTURAL fabric defect:
-     VISUAL CHARACTERISTICS:
-     - Visible INTERRUPTION in the diagonal/cross weaving pattern
-     - The FABRIC is BROKEN, CUT, or MISSING
-     - Appears as LINE, TEAR, or AREA where MATERIAL IS MISSING
-     - The fabric TEXTURE is DAMAGED (threads visibly cut/broken)
-     - May appear as hole, tear, or zone without fabric
-     - KEY: If the weaving pattern is interrupted/broken → it's HILO_CORTADO
+  1. "mancha" - COLORATION defect:
+     - Area with DIFFERENT color (darker, lighter, or different tone)
+     - Shape: circular, oval, compact irregular
+     - The fabric underneath maintains its texture
+     - Includes: small, medium, and large stains
+     - Examples: dirt, oil, irregular dye, discoloration
 
-  3. "imperfeccion" - Other defects not classifiable above:
-     - Knots, abnormal lumps
-     - Manufacturing irregularities
-     - Only use this class if NOT clearly mancha or hilo_cortado
+  2. "hilo_cortado" - STRUCTURAL defect:
+     - Broken, cut, or missing threads
+     - Visible interruption in the fabric pattern
+     - Lines, tears, holes
+     - The fabric texture is physically damaged
+     - Examples: cuts, tears, missing fabric
 
-  DECISIVE CRITERION:
-  ┌─────────────────────────────────────────────────────────┐
-  │ Is the WEAVING PATTERN intact?                          │
-  │   YES → "mancha" (only color difference)                │
-  │   NO → "hilo_cortado" (fabric damaged/interrupted)      │
-  └─────────────────────────────────────────────────────────┘
+  3. "imperfeccion" - Other defects:
+     - Knots, lumps, irregularities
+     - Any other defect not classifiable above
 
-  For each detected defect, provide:
-  1. The exact type: "mancha", "hilo_cortado", or "imperfeccion"
-  2. The bounding box coordinates that COMPLETELY surround the defect
-  3. Your confidence level (0.0 to 1.0)
+  DETECTION CRITERIA:
+  - If you see a color/tone difference → "mancha"
+  - If you see broken/interrupted fabric → "hilo_cortado"
+  - Detect ALL defects, not just the most obvious one
+  - Include small and moderate defects
 
-  Respond ONLY in valid JSON format:
+  IMPORTANT: Many images may have MULTIPLE defects. Detect ALL of them.
+
+  Respond in JSON format:
   {
     "defects": [
       {
         "class": "mancha",
         "bbox_2d": [x_min, y_min, x_max, y_max],
-        "confidence": 0.95
+        "confidence": 0.85
+      },
+      {
+        "class": "hilo_cortado",
+        "bbox_2d": [x_min, y_min, x_max, y_max],
+        "confidence": 0.75
       }
     ]
   }
 
-  IMPORTANT: The bbox_2d coordinates must be in the range [0, 1000].
-  If you don't detect any defects, respond: {"defects": []}
+  Coordinates in range [0, 1000].
+  If NO visible defects, respond: {"defects": []}
 
 # Prompt optimized for small defects
 detection_prompt_sensitive: |
@@ -168,5 +164,7 @@ detection_prompt_sensitive: |
 # System message for API context
 system_message: |
   You are an expert quality control inspector for textile manufacturing with years of experience in fabric defect detection.
-  Your task is to analyze fabric images and identify any quality issues with high precision.
+  Your role is to identify ALL visible defects in fabric images, including small and moderate defects.
+  Be thorough but maintain reasonable precision - focus on actual defects, not normal fabric texture variations.
+  When multiple defects exist in an image, detect ALL of them.
   Always respond in valid JSON format.

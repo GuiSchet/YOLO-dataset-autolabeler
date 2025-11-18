@@ -49,7 +49,7 @@ EXPONENTIAL_BACKOFF_BASE = 2  # base for exponential backoff (1s, 2s, 4s, 8s)
 # ========================================
 # DATASET CONFIGURATION
 # ========================================
-CONFIDENCE_THRESHOLD = 0.6  # Minimum confidence to include detection
+CONFIDENCE_THRESHOLD = 0.5  # Minimum confidence to include detection (lowered for better recall)
 TRAIN_VAL_SPLIT = 0.8  # 80% train, 20% validation
 MIN_BOX_SIZE = 0.001  # Minimum normalized box area (filters tiny boxes)
 MAX_BOX_SIZE = 0.9  # Maximum normalized box area (filters full-image boxes)
